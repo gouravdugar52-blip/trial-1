@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Best Friend ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to top, #ffe6f0, #fff);
+      padding: 50px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff4d88; }
+      to { text-shadow: 0 0 20px #ff99cc; }
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 18px;
+      background-color: #ff4d88;
+      color: white;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* POPUP */
+    #popup {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+    }
+
+    #popupContent {
+      background:#fff;
+      padding:20px;
+      border-radius:15px;
+    }
+
+    /* BALLOON PAGE */
+    #balloonPage {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: linear-gradient(to top, #ffe6f0, #fff);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    #balloonWrap {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .bigBalloon {
+      font-size: 80px;
+      cursor: pointer;
+      position: relative;
+      animation: float 2s infinite alternate;
+    }
+
+    .bigBalloon span {
+      display: none;
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ff4d88;
+      font-weight: bold;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    /* CONFETTI */
+    .confetti {
+      position:absolute;
+      font-size:30px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); opacity:0; }
+    }
+
+    /* ENVELOPE */
+    #envelope {
+      display:none;
+      margin-top:30px;
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    /* LETTER */
+    #letterPopup {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+    }
+
+    #letterContent {
+      background:#fff;
+      padding:25px;
+      border-radius:15px;
+      max-width:400px;
+      text-align:left;
+      font-family:cursive;
+    }
+
+    /* MEMORY FLOAT */
+    .memory {
+      position:absolute;
+      width:120px;
+      border-radius:15px;
+      animation: floatUp 10s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-20vh); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div id="popup">
+  <div id="popupContent">
+    <p>💐 Accept this little gift</p>
+    <button onclick="startExperience()">Accept 💖</button>
+  </div>
+</div>
+
+<!-- BALLOON PAGE -->
+<div id="balloonPage">
+  <h1>Pop the balloons 🎈</h1>
+
+  <div id="balloonWrap">
+    <div class="bigBalloon" onclick="popBalloon(this)">🎈<span>YOU</span></div>
+    <div class="bigBalloon" onclick="popBalloon(this)">🎈<span>ARE</span></div>
+    <div class="bigBalloon" onclick="popBalloon(this)">🎈<span>THE</span></div>
+    <div class="bigBalloon" onclick="popBalloon(this)">🎈<span>BEST</span></div>
+  </div>
+</div>
+
+<h1>Hey SHREE BEE 🐝</h1>
+<h2 id="question">Will you be my best friend for life? 🥺</h2>
+
+<button id="yesBtn">YES 💖</button>
+
+<div id="envelope">📩 OPEN ME</div>
+
+<!-- LETTER -->
+<div id="letterPopup">
+  <div id="letterContent"></div>
+</div>
+
+<script>
+
+const popSound = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+
+/* START */
+function startExperience(){
+  document.getElementById("popup").style.display="none";
+  document.getElementById("balloonPage").style.display="flex";
+}
+
+/* BALLOON PAGE LOGIC */
+let count = 0;
+
+function popBalloon(el){
+  popSound.play();
+  el.querySelector("span").style.display="block";
+  el.style.transform="scale(0)";
+
+  count++;
+
+  if(count===4){
+    setTimeout(()=>{
+      document.getElementById("balloonPage").style.display="none";
+    },1500);
+  }
+}
+
+/* CONFETTI */
+function confetti(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML="💖";
+    c.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* YES */
+document.getElementById("yesBtn").onclick = function(){
+  confetti();
+  document.getElementById("question").innerHTML="YAY! BEST FRIENDS FOREVER ❤️";
+  document.getElementById("yesBtn").style.display="none";
+  document.getElementById("envelope").style.display="block";
+};
+
+/* LETTER */
+const message = `Dear SHREE BEE,
+
+I want you to know that my heart is full of love for you.
+I don’t know how to thank you enough for being in my life,
+making it brighter and happier every day.
+
+I am so grateful to have you.
+Thank you for being my adventure and my comfort.
+
+- Yours truly,
+Chocopie 💖`;
+
+document.getElementById("envelope").onclick = function(){
+  document.getElementById("letterPopup").style.display="flex";
+  typeLetter();
+};
+
+function typeLetter(){
+  let i=0;
+  let content=document.getElementById("letterContent");
+  content.innerHTML="";
+
+  function typing(){
+    if(i<message.length){
+      content.innerHTML+=message.charAt(i);
+      i++;
+      setTimeout(typing,30);
+    }
+  }
+
+  typing();
+}
+
+document.getElementById("letterPopup").onclick=function(e){
+  if(e.target.id==="letterPopup"){
+    this.style.display="none";
+  }
+};
+
+/* MEMORY FLOAT */
+const memories=[
+  "https://i.postimg.cc/KKxXnzLk/friend.avif",
+  "https://i.postimg.cc/06fTZsd0/coffee.webp"
+];
+
+setInterval(()=>{
+  let img=document.createElement("img");
+  img.src=memories[Math.floor(Math.random()*memories.length)];
+  img.className="memory";
+  img.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(img);
+  setTimeout(()=>img.remove(),10000);
+},1500);
+
+</script>
+
+</body>
+</html>
